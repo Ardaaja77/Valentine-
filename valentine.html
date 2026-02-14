@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Moza T... ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8B0000;
+            --secondary-color: #DAA520;
+            --bg-gradient: linear-gradient(135deg, #fdf5e6 0%, #ffe4e1 50%, #faebd7 100%);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            font-family: 'Lato', sans-serif;
+            overflow: hidden; /* Mencegah scroll vertikal */
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Container untuk Slide */
+        .slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            width: 100vw;
+            height: 100vh;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .slider::-webkit-scrollbar {
+            display: none; /* Sembunyikan scrollbar */
+        }
+
+        .slide {
+            flex: 0 0 100vw;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: center;
+            position: relative;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 600px;
+            width: 85%;
+            max-height: 80vh;
+            overflow-y: auto;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive; /* Font tulisan tangan */
+            text-align: right !important;
+            margin-top: 30px;
+            font-size: 1.8em;
+            color: var(--primary-color);
+        }
+
+        /* Instruksi Geser */
+        .hint {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.8em;
+            color: var(--primary-color);
+            opacity: 0.6;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(0);}
+            40% {transform: translateX(-10px);}
+            60% {transform: translateX(5px);}
+        }
+
+        /* Tombol Love Tetap Di Samping */
+        .love-button-wrapper {
+            position: fixed;
+            bottom: 30px;
+            right: 30px; /* Pindah ke kanan agar tidak menutupi teks */
+            z-index: 100;
+        }
+
+        .love-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            font-size: 2em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(139, 0, 0, 0.4);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Partikel Hati di Background */
+        .bg-hearts {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Animasi Hati Besar (Bawaan Anda) */
+        .large-heart {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 15em;
+            color: var(--primary-color);
+            z-index: 200;
+            pointer-events: none;
+        }
+
+        .valentine-message {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--secondary-color);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            z-index: 300;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.6em; }
+            p { font-size: 0.95em; }
+            .card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-hearts" id="heartContainer"></div>
+
+    <div class="slider">
+        <div class="slide">
+            <div class="card">
+                <h1>Untuk Moza Tersayang ❤️</h1>
+                <p>Selamat Hari Valentine, Moza tersayang.</p>
+                <p>Mungkin kamu bertanya-tanya mengapa aku mengirimkan tulisan sepanjang ini. Alasannya sederhana, namun mendalam: karena terkadang, kata-kata yang diucapkan secara langsung sering kali menguap tertiup angin, sementara kata-kata yang dituliskan akan abadi dan bisa kamu baca ulang saat kamu merasa sepi.</p>
+            </div>
+            <div class="hint">Geser ke kiri &rarr;</div>
+        </div>
+
+        <div class="slide">
+            <div class="card">
+                <p>Hari ini, di hari yang dirayakan dunia sebagai simbol kasih sayang, aku ingin berhenti sejenak dari segala keriuhan dunia hanya untuk merayakanmu.</p>
+                <p>Moza, kamu adalah kejutan terindah yang pernah diberikan semesta kepadaku. Aku sering merenung, bagaimana bisa seseorang sepertimu hadir dalam hidupku dan mengubah cara pandangku terhadap banyak hal. Kamu bukan hanya seseorang yang aku sayangi; kamu adalah warna yang mewarnai setiap sudut hitam-putih dalam keseharianku.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="card">
+                <p>Bersamamu, hal-hal sederhana seperti berjalan di koridor sekolah atau sekadar bertukar pesan singkat menjadi momen yang selalu aku nantikan.</p>
+                <p>Sebelum aku melangkah lebih jauh ke dalam perasaanku, ada satu hal yang mengganjal di hatiku hari ini. Aku ingin memulainya dengan sebuah kejujuran dan permintaan maaf yang tulus.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="card">
+                <p>Moza, sejujurnya, aku sudah menyiapkan sesuatu untukmu. Aku sudah merencanakan hari ini dengan bayangan melihat senyummu saat menerima hadiah dariku. Namun, nampaknya kecanggunganku mengalahkan persiapanku. Karena terlalu bersemangat atau mungkin terlalu gugup memikirkan hari ini, hadiah yang seharusnya sudah ada di tanganmu sekarang justru tertinggal di rumah.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="card">
+                <p>Aku baru menyadarinya saat aku sudah berada di sekolah, dan rasanya jantungku berhenti berdetak sesaat karena rasa sesal yang luar biasa. Aku merasa bersalah karena membiarkan hari Valentine ini terlewati tanpa sesuatu yang fisik untuk kamu genggam dariku. Aku tahu, hadiah bukanlah segalanya, tapi bagiku itu adalah simbol betapa aku memikirkanmu.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="card">
+                <p>Jadi, mohon maafkan kecerobohan Arda ini, ya? Aku berjanji, hadiah itu tidak akan lari ke mana-mana. Aku akan membawanya dengan penuh penjagaan dan memberikannya langsung kepadamu pada hari Senin depan saat kita masuk sekolah lagi.</p>
+                <p>Anggaplah surat ini sebagai "pembuka" sebelum "menu utama" itu datang. Tolong simpan rasa penasaranmu sedikit lagi, karena aku ingin hari Senin nanti menjadi hari Valentine susulan yang tidak kalah istimewa untukmu.</p>
+                <p class="signature">Dengan Sejuta Cinta,<br>Arda</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="love-button-wrapper">
+        <button class="love-button" id="loveButton">❤️</button>
+    </div>
+
+    <script>
+        // Animasi Partikel Hati di Background
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.opacity = Math.random() * 0.5;
+            heart.style.zIndex = '1';
+            heart.style.transition = `transform ${Math.random() * 5 + 5}s linear, opacity 2s`;
+            
+            document.getElementById('heartContainer').appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.transform = `translateY(-110vh) rotate(${Math.random() * 360}deg)`;
+            }, 100);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        setInterval(createHeart, 500);
+
+        // Fungsi Tombol Love (Tetap Menggunakan Logika Anda)
+        document.getElementById('loveButton').addEventListener('click', function() {
+            const largeHeart = document.createElement('div');
+            largeHeart.classList.add('large-heart');
+            largeHeart.textContent = '❤️';
+            largeHeart.style.animation = 'largeHeartGrowAndFade 1.5s ease-out forwards';
+            document.body.appendChild(largeHeart);
+
+            setTimeout(() => {
+                const message = document.createElement('div');
+                message.classList.add('valentine-message');
+                message.style.animation = 'messagePopUp 2s forwards';
+                message.textContent = "SELAMAT HARI VALENTINE MY FAVORITE PERSON";
+                document.body.appendChild(message);
+
+                setTimeout(() => {
+                    message.remove();
+                    largeHeart.remove();
+                }, 3000);
+            }, 1000);
+        });
+
+        // CSS Keyframes tambahan via JS untuk animasi dinamis
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes largeHeartGrowAndFade {
+                0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+                50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+                100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+            }
+            @keyframes messagePopUp {
+                0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+                100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
